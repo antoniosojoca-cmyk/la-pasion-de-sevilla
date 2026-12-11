@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>LA PASIÓN DE SEVILLA</title>
 
 <style>
@@ -14,77 +13,47 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    min-height: 100vh;
     background: #000;
     color: #e8e0d1;
     font-family: Georgia, serif;
+    text-align: center;
 }
 
 .portada {
     min-height: 100vh;
-    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    padding: 40px 20px;
-    background:
-        linear-gradient(
-            rgba(0,0,0,0.42),
-            rgba(0,0,0,0.78)
-        ),
-        url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85")
-        center center / cover no-repeat;
+    padding: 15px 12px 25px;
+    background: #000;
 }
 
-.contenido {
-    width: 100%;
-    max-width: 1000px;
-    padding: 35px 20px;
-}
-
-.linea {
-    width: 100px;
-    height: 1px;
-    background: #d4b574;
-    margin: 25px auto;
-}
-
-h1 {
-    color: #e0c58c;
-    font-size: clamp(38px, 8vw, 82px);
-    font-weight: normal;
-    letter-spacing: 5px;
-    line-height: 1.2;
-    text-shadow: 0 3px 18px #000;
-}
-
-.subtitulo {
-    color: #eee2c9;
-    font-size: clamp(15px, 2.5vw, 21px);
-    letter-spacing: 3px;
-    line-height: 1.8;
-    margin-top: 20px;
-}
-
-.frase {
-    color: #d4b574;
-    font-size: clamp(16px, 2.5vw, 22px);
-    font-style: italic;
-    margin-top: 35px;
-    line-height: 1.7;
+.imagen-portada {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 96vw;
+    max-height: 82vh;
+    object-fit: contain;
+    box-shadow: 0 0 35px rgba(212,181,116,0.10);
 }
 
 .boton {
     display: inline-block;
-    margin-top: 45px;
-    padding: 15px 32px;
+    margin-top: 20px;
+    padding: 12px 28px;
     border: 1px solid #d4b574;
-    color: #e0c58c;
+    background: transparent;
+    color: #d4b574;
     text-decoration: none;
+    font-size: 13px;
     letter-spacing: 3px;
-    font-size: 14px;
     transition: 0.4s;
 }
 
@@ -93,13 +62,68 @@ h1 {
     color: #000;
 }
 
-.pie {
-    margin-top: 65px;
-    color: #c4b38d;
+#botonMusica {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 10;
+    padding: 11px 17px;
+    border: 1px solid #d4b574;
+    background: rgba(0,0,0,0.88);
+    color: #d4b574;
+    font-family: Georgia, serif;
     font-size: 12px;
-    letter-spacing: 3px;
+    letter-spacing: 1px;
+    cursor: pointer;
 }
 
+#botonMusica:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.bienvenida {
+    padding: 75px 20px 85px;
+    background: #050505;
+}
+
+.bienvenida h1 {
+    color: #d4b574;
+    font-size: clamp(27px, 5vw, 40px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.bienvenida p {
+    max-width: 750px;
+    margin: auto;
+    color: #e8e0d1;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.frase {
+    color: #d4b574 !important;
+    margin-top: 30px !important;
+    font-style: italic;
+}
+
+footer {
+    padding: 25px 10px;
+    color: #a99a78;
+    font-size: 11px;
+    letter-spacing: 3px;
+    background: #000;
+}
+
+#reproductor {
+    position: fixed;
+    left: -10000px;
+    top: -10000px;
+    width: 200px;
+    height: 200px;
+}
 </style>
 </head>
 
@@ -107,75 +131,106 @@ h1 {
 
 <section class="portada">
 
-    <div class="contenido">
+    <img
+        class="imagen-portada"
+        src="./portada-sevilla.webp"
+        alt="Cristo crucificado. Sevilla, Semana Santa MMXXVI"
+    >
 
-        <div class="linea"></div>
-
-        <h1>LA PASIÓN<br>DE SEVILLA</h1>
-
-        <div class="linea"></div>
-
-        <p class="subtitulo">
-            SEMANA SANTA · ARTE · DEVOCIÓN · TRADICIÓN
-        </p>
-
-        <p class="frase">
-            Sevilla, donde la fe se hace arte<br>
-            y la emoción camina por sus calles.
-        </p>
-
-        <a href="#bienvenida" class="boton">
-            ENTRAR EN LA PASIÓN
-        </a>
-
-        <p class="pie">
-            UNA CIUDAD · UNA FE · UNA PASIÓN
-        </p>
-
-    </div>
+    <a class="boton" href="#bienvenida">
+        ENTRAR EN LA PASIÓN
+    </a>
 
 </section>
 
-<section id="bienvenida" style="
-    background:#050505;
-    text-align:center;
-    padding:65px 20px;
-">
+<section class="bienvenida" id="bienvenida">
 
-    <h2 style="
-        color:#d4b574;
-        font-weight:normal;
-        font-size:30px;
-        margin-bottom:22px;
-    ">
-        BIENVENIDOS A SEVILLA
-    </h2>
+    <h1>LA PASIÓN DE SEVILLA</h1>
 
-    <p style="
-        color:#e8e0d1;
-        font-size:17px;
-        line-height:1.9;
-        max-width:750px;
-        margin:auto;
-    ">
+    <p>
         Un recorrido por la Semana Santa de Sevilla,
-        sus hermandades, sus imágenes y sus momentos
-        más emocionantes.
+        sus hermandades, sus imágenes y sus tradiciones.
 
-        Un homenaje fotográfico a una tradición
-        que vive en el corazón de toda una ciudad.
+        Un homenaje fotográfico a una ciudad que vive
+        su fe y su devoción en cada calle y en cada estación
+        de penitencia.
     </p>
 
-    <p style="
-        color:#d4b574;
-        margin-top:35px;
-        letter-spacing:3px;
-        font-size:13px;
-    ">
-        PRÓXIMAMENTE · LAS JORNADAS DE LA SEMANA SANTA
+    <p class="frase">
+        Sevilla, donde la fe se hace arte
+        y la emoción camina por sus calles.
     </p>
 
 </section>
+
+<footer>
+    UNA CIUDAD · UNA FE · UNA PASIÓN
+</footer>
+
+<button id="botonMusica" onclick="alternarMusica()">
+    ♫ ESCUCHAR MÚSICA
+</button>
+
+<div id="reproductor"></div>
+
+<script>
+
+const VIDEO_ID = "-FmtMSnyGyg";
+
+let reproductor = null;
+let musicaPreparada = false;
+let musicaSonando = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("reproductor", {
+        width: "200",
+        height: "200",
+        videoId: VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: VIDEO_ID,
+            playsinline: 1
+        },
+
+        events: {
+            onReady: function() {
+                musicaPreparada = true;
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+
+    const boton = document.getElementById("botonMusica");
+
+    if (!musicaPreparada || !reproductor) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (!musicaSonando) {
+        reproductor.playVideo();
+        musicaSonando = true;
+        boton.textContent = "Ⅱ PAUSAR MÚSICA";
+    } else {
+        reproductor.pauseVideo();
+        musicaSonando = false;
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
 
 </body>
 </html>
+
+
