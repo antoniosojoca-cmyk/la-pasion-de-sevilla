@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viernes de Dolores | La Pasión de Sevilla</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    padding: 30px 15px 15px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 4px;
+    font-weight: normal;
+}
+
+.subtitulo {
+    color: #c9b994;
+    font-size: 17px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 22px;
+    color: #d4b574;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.volver:hover {
+    color: #fff;
+}
+
+main {
+    padding: 10px 10px 30px;
+}
+
+.nombre-imagen {
+    color: #d4b574;
+    font-size: clamp(19px, 3vw, 26px);
+    font-weight: normal;
+    margin: 15px auto 22px;
+    padding: 0 10px;
+}
+
+.marco-fotografia {
+    width: 100%;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fotografia {
+    display: block;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    object-fit: contain;
+    filter: brightness(1.08) contrast(1.12) saturate(1.08);
+}
+
+.fotografia.visible {
+    opacity: 1;
+}
+
+.fotografia.vertical {
+    height: 75vh;
+    max-height: 900px;
+    width: auto;
+    max-width: 96vw;
+}
+
+.fotografia.horizontal {
+    width: 96vw;
+    max-width: 1500px;
+    height: auto;
+    max-height: 75vh;
+}
+
+.controles {
+    margin: 25px auto 20px;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 12px 24px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+footer {
+    color: #a99a78;
+    font-size: 12px;
+    letter-spacing: 3px;
+    padding: 25px 10px;
+}
+
+#reproductor {
+    position: fixed;
+    left: -10000px;
+    top: -10000px;
+    width: 200px;
+    height: 200px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>VIERNES DE DOLORES</h1>
+    <p class="subtitulo">La Pasión de Sevilla</p>
+    <a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+</header>
+
+<main>
+
+    <h2 class="nombre-imagen" id="nombreImagen">
+        Nuestro Señor Padre Jesús de Nazaret
+    </h2>
+
+    <div class="marco-fotografia">
+        <img id="fotografia" class="fotografia"
+             alt="Semana Santa de Sevilla">
+    </div>
+
+    <div class="controles">
+        <button id="botonMusica" onclick="alternarMusica()">
+            ♫ ESCUCHAR MÚSICA
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    UNA CIUDAD · UNA FE · UNA PASIÓN
+</footer>
+
+<div id="reproductor"></div>
+
+<script>
+
+const fotos = [
+    {
+        nombre: "Nuestro Señor Padre Jesús de Nazaret",
+        url: "./image_58f16c02.jpg"
+    },
+    {
+        nombre: "María Santísima del Amor",
+        url: "./image_4043d935.jpg"
+    },
+    {
+        nombre: "Nuestro Padre Jesús de la Bendición",
+        url: "./image_77c42639.jpg"
+    },
+    {
+        nombre: "María Santísima de la Esperanza",
+        url: "./image_c7d0aab2.jpg"
+    },
+    {
+        nombre: "Nuestro Padre Señor de la Victoria",
+        url: "./image_b032ada9.jpg"
+    },
+    {
+        nombre: "María Santísima de la Paz",
+        url: "./image_f44322e0.jpg"
+    },
+    {
+        nombre: "Nuestro Señor de la Pasión",
+        url: "./image_39a3b7e3.jpg"
+    },
+    {
+        nombre: "Nuestra Señora del Desconsuelo",
+        url: "./image_c32fc838.jpg"
+    },
+    {
+        nombre: "Nuestro Señor de la Corona",
+        url: "./image_a2e45e43.jpg"
+    }
+];
+
+let indice = 0;
+
+const fotografia = document.getElementById("fotografia");
+const nombreImagen = document.getElementById("nombreImagen");
+
+function cargarFotografia(posicion, intentos = 0) {
+
+    if (intentos >= fotos.length) {
+        nombreImagen.textContent =
+            "No se han podido cargar las fotografías. Comprueba los archivos.";
+        fotografia.classList.remove("visible");
+        return;
+    }
+
+    const foto = fotos[posicion];
+    const prueba = new Image();
+
+    prueba.onload = function() {
+
+        indice = posicion;
+        nombreImagen.textContent = foto.nombre;
+
+        fotografia.classList.remove("visible");
+
+        setTimeout(function() {
+
+            fotografia.className = "fotografia";
+
+            if (prueba.naturalWidth >= prueba.naturalHeight) {
+                fotografia.classList.add("horizontal");
+            } else {
+                fotografia.classList.add("vertical");
+            }
+
+            fotografia.onload = function() {
+                fotografia.classList.add("visible");
+            };
+
+            fotografia.src = foto.url;
+
+        }, 500);
+    };
+
+    prueba.onerror = function() {
+        cargarFotografia(
+            (posicion + 1) % fotos.length,
+            intentos + 1
+        );
+    };
+
+    prueba.src = foto.url;
+}
+
+function siguienteFotografia() {
+    cargarFotografia((indice + 1) % fotos.length);
+}
+
+cargarFotografia(0);
+
+setInterval(siguienteFotografia, 7000);
+
+
+// MÚSICA DEL VIERNES DE DOLORES
+
+const VIDEO_ID = "evVYEMyfHqQ";
+
+let reproductor = null;
+let musicaPreparada = false;
+let musicaSonando = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("reproductor", {
+        width: "200",
+        height: "200",
+        videoId: VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: VIDEO_ID,
+            playsinline: 1
+        },
+
+        events: {
+            onReady: function() {
+                musicaPreparada = true;
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+
+    const boton = document.getElementById("botonMusica");
+
+    if (!musicaPreparada || !reproductor) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (!musicaSonando) {
+        reproductor.playVideo();
+        musicaSonando = true;
+        boton.textContent = "Ⅱ PAUSAR MÚSICA";
+    } else {
+        reproductor.pauseVideo();
+        musicaSonando = false;
+        boton.textContent = "♫ ESCUCHAR MÚSICA";
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
+
+</body>
+</html>
