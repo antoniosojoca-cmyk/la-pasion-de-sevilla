@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -158,7 +157,7 @@ footer {
 
 <body>
 
-<!-- PORTADA: LA FOTOGRAFÍA NO TIENE MENÚ ENCIMA -->
+<!-- PORTADA -->
 
 <section class="portada">
 
@@ -174,7 +173,7 @@ footer {
 
 </section>
 
-<!-- PRESENTACIÓN Y MENÚ, DEBAJO DE LA PORTADA -->
+<!-- PRESENTACIÓN Y MENÚ -->
 
 <section class="bienvenida" id="bienvenida">
 
@@ -198,6 +197,10 @@ footer {
 
         <a href="viernes-dolores.html">
             VIERNES DE DOLORES
+        </a>
+
+        <a href="sabado-pasion.html">
+            SÁBADO DE PASIÓN
         </a>
 
     </nav>
@@ -240,6 +243,20 @@ function onYouTubeIframeAPIReady() {
         events: {
             onReady: function() {
                 musicaPreparada = true;
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaSonando = true;
+                    document.getElementById("botonMusica").textContent =
+                        "Ⅱ PAUSAR MÚSICA";
+                }
+
+                if (event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED) {
+                    musicaSonando = false;
+                    document.getElementById("botonMusica").textContent =
+                        "♫ ESCUCHAR MÚSICA";
+                }
             }
         }
     });
@@ -256,12 +273,8 @@ function alternarMusica() {
 
     if (!musicaSonando) {
         reproductor.playVideo();
-        musicaSonando = true;
-        boton.textContent = "Ⅱ PAUSAR MÚSICA";
     } else {
         reproductor.pauseVideo();
-        musicaSonando = false;
-        boton.textContent = "♫ ESCUCHAR MÚSICA";
     }
 }
 
@@ -273,6 +286,7 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
 
 
 
