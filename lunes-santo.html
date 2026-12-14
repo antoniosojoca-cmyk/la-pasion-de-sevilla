@@ -292,6 +292,7 @@ h1 {
 
 <div id="reproductor"></div>
 
+
 <script>
 const fotos = document.querySelectorAll(".foto");
 const indicador = document.getElementById("indicador");
@@ -336,50 +337,63 @@ function reiniciarTemporizador() {
 
 reiniciarTemporizador();
 
+/* MÚSICA DEL LUNES SANTO */
+
 const VIDEO_ID = "M71Jq0DeoP4";
 let reproductor = null;
 let musicaActiva = false;
+let musicaPreparada = false;
 
 function onYouTubeIframeAPIReady() {
     reproductor = new YT.Player("reproductor", {
-        height: "200",
         width: "200",
+        height: "200",
         videoId: VIDEO_ID,
         playerVars: {
             autoplay: 0,
             controls: 0,
-            playsinline: 1,
-            listType: "playlist",
-            list: "PLnUDHJz-31cHA_wlL6dx2mtS23"
+            playsinline: 1
         },
         events: {
-            onStateChange: actualizarBoton
+            onReady: function() {
+                musicaPreparada = true;
+            },
+            onStateChange: actualizarBoton,
+            onError: function() {
+                document.getElementById("botonMusica").textContent =
+                    "ABRIR MÚSICA EN YOUTUBE";
+            }
         }
     });
 }
 
 function alternarMusica() {
-    if (!reproductor || !reproductor.playVideo) return;
+    const boton = document.getElementById("botonMusica");
+
+    if (!musicaPreparada || !reproductor) {
+        boton.textContent = "CARGANDO MÚSICA...";
+        return;
+    }
 
     if (musicaActiva) {
         reproductor.pauseVideo();
-        musicaActiva = false;
-        document.getElementById("botonMusica").textContent = "▶ ESCUCHAR MARCHA";
     } else {
         reproductor.playVideo();
-        musicaActiva = true;
-        document.getElementById("botonMusica").textContent = "Ⅱ PAUSAR MARCHA";
     }
 }
 
 function actualizarBoton(evento) {
-    if (evento.data === YT.PlayerState.ENDED ||
-        evento.data === YT.PlayerState.PAUSED) {
-        musicaActiva = false;
-        document.getElementById("botonMusica").textContent = "▶ ESCUCHAR MARCHA";
-    } else if (evento.data === YT.PlayerState.PLAYING) {
+    const boton = document.getElementById("botonMusica");
+
+    if (evento.data === YT.PlayerState.PLAYING) {
         musicaActiva = true;
-        document.getElementById("botonMusica").textContent = "Ⅱ PAUSAR MARCHA";
+        boton.textContent = "Ⅱ PAUSAR MARCHA";
+    }
+
+    if (evento.data === YT.PlayerState.PAUSED ||
+        evento.data === YT.PlayerState.ENDED) {
+        musicaActiva = false;
+        boton.textContent = "▶ ESCUCHAR MARCHA";
     }
 }
 
@@ -387,6 +401,11 @@ const etiqueta = document.createElement("script");
 etiqueta.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(etiqueta);
 </script>
+
+    
+    
+
+    
 
 </body>
 </html>
