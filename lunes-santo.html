@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunes Santo | LA PASIÓN DE SEVILLA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 35px 15px 20px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(27px, 5vw, 42px);
+    letter-spacing: 3px;
+    font-weight: normal;
+}
+
+.subtitulo {
+    color: #c8b994;
+    font-size: 15px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1150px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+.foto {
+    display: none;
+    animation: aparecer 1.2s ease;
+}
+
+.foto.activa {
+    display: block;
+}
+
+.foto img {
+    display: block;
+    width: 100%;
+    height: 68vh;
+    min-height: 350px;
+    max-height: 720px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.nombre {
+    color: #d4b574;
+    font-size: clamp(17px, 3vw, 23px);
+    margin: 18px 5px 8px;
+    line-height: 1.5;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 22px 10px;
+}
+
+.controles button,
+.volver {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 11px 20px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.controles button:hover,
+.volver:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.indicador {
+    color: #c8b994;
+    font-size: 14px;
+    min-width: 65px;
+}
+
+.puntos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 8px 20px 25px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+.volver {
+    display: inline-block;
+    margin: 15px auto 45px;
+}
+
+.audio {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+}
+
+.audio button {
+    background: rgba(0,0,0,.9);
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 12px 17px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.audio button:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+#reproductor {
+    position: fixed;
+    left: -10000px;
+    top: -10000px;
+    width: 200px;
+    height: 200px;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .foto img {
+        height: 55vh;
+        min-height: 280px;
+    }
+
+    .controles {
+        gap: 8px;
+    }
+
+    .controles button {
+        padding: 10px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LUNES SANTO</h1>
+    <p class="subtitulo">LA PASIÓN DE SEVILLA</p>
+</header>
+
+<main class="galeria">
+
+    <div class="foto activa">
+        <img src="./image_adda67a5.jpg" alt="Nuestro Padre Jesús Cautivo y Rescatado">
+        <p class="nombre">Nuestro Padre Jesús Cautivo y Rescatado</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_6ad56f8e.jpg" alt="Nuestra Señora del Rosario">
+        <p class="nombre">Nuestra Señora del Rosario</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_771f4385.jpg" alt="Nuestro Padre Jesús de la Redención">
+        <p class="nombre">Nuestro Padre Jesús de la Redención</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_db9ade36.jpg" alt="María Santísima del Rocío">
+        <p class="nombre">María Santísima del Rocío</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_ee867ce1.jpg" alt="Nuestro Padre Jesús Cautivo">
+        <p class="nombre">Nuestro Padre Jesús Cautivo</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_debc1345.jpg" alt="Nuestra Señora de las Mercedes">
+        <p class="nombre">Nuestra Señora de las Mercedes</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_250e352c.jpg" alt="Santísimo Cristo de la Caridad">
+        <p class="nombre">Santísimo Cristo de la Caridad</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_fda0f14b.jpg" alt="Santa Marta">
+        <p class="nombre">Santa Marta</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_1ea9f1ea.jpg" alt="Nuestro Padre Jesús en el Soberano Poder ante Caifás">
+        <p class="nombre">Nuestro Padre Jesús en el Soberano Poder ante Caifás</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_fe12691d.jpg" alt="Nuestra Señora de la Salud">
+        <p class="nombre">Nuestra Señora de la Salud</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_209e5de3.jpg" alt="Santísimo Cristo de la Vera Cruz">
+        <p class="nombre">Santísimo Cristo de la Vera Cruz</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_f0f8b148.jpg" alt="María Santísima de las Tristezas">
+        <p class="nombre">María Santísima de las Tristezas</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_bfc581c6.jpg" alt="Nuestro Padre Jesús de las Penas">
+        <p class="nombre">Nuestro Padre Jesús de las Penas</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_dbb5d252.jpg" alt="María Santísima de los Dolores">
+        <p class="nombre">María Santísima de los Dolores</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_90c73940.jpg" alt="Santísimo Cristo de las Aguas">
+        <p class="nombre">Santísimo Cristo de las Aguas</p>
+    </div>
+
+    <div class="foto">
+        <img src="./image_70ebbb9e.jpg" alt="Nuestra Señora de las Aguas">
+        <p class="nombre">Nuestra Señora de las Aguas</p>
+    </div>
+
+</main>
+
+<div class="controles">
+    <button onclick="anterior()">❮ ANTERIOR</button>
+    <span class="indicador" id="indicador">1 / 16</span>
+    <button onclick="siguiente()">SIGUIENTE ❯</button>
+</div>
+
+<div class="puntos" id="puntos"></div>
+
+<a class="volver" href="./index.html">← VOLVER A LA PORTADA</a>
+
+<div class="audio">
+    <button id="botonMusica" onclick="alternarMusica()">
+        ▶ ESCUCHAR MARCHA
+    </button>
+</div>
+
+<div id="reproductor"></div>
+
+<script>
+const fotos = document.querySelectorAll(".foto");
+const indicador = document.getElementById("indicador");
+const zonaPuntos = document.getElementById("puntos");
+
+let actual = 0;
+let temporizador;
+
+function mostrarFoto(numero) {
+    fotos[actual].classList.remove("activa");
+    document.querySelectorAll(".punto")[actual].classList.remove("activo");
+
+    actual = (numero + fotos.length) % fotos.length;
+
+    fotos[actual].classList.add("activa");
+    document.querySelectorAll(".punto")[actual].classList.add("activo");
+
+    indicador.textContent = (actual + 1) + " / " + fotos.length;
+    reiniciarTemporizador();
+}
+
+function siguiente() {
+    mostrarFoto(actual + 1);
+}
+
+function anterior() {
+    mostrarFoto(actual - 1);
+}
+
+fotos.forEach((foto, i) => {
+    const punto = document.createElement("button");
+    punto.className = "punto" + (i === 0 ? " activo" : "");
+    punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+    punto.onclick = () => mostrarFoto(i);
+    zonaPuntos.appendChild(punto);
+});
+
+function reiniciarTemporizador() {
+    clearInterval(temporizador);
+    temporizador = setInterval(siguiente, 7000);
+}
+
+reiniciarTemporizador();
+
+const VIDEO_ID = "M71Jq0DeoP4";
+let reproductor = null;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player("reproductor", {
+        height: "200",
+        width: "200",
+        videoId: VIDEO_ID,
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            listType: "playlist",
+            list: "PLnUDHJz-31cHA_wlL6dx2mtS23"
+        },
+        events: {
+            onStateChange: actualizarBoton
+        }
+    });
+}
+
+function alternarMusica() {
+    if (!reproductor || !reproductor.playVideo) return;
+
+    if (musicaActiva) {
+        reproductor.pauseVideo();
+        musicaActiva = false;
+        document.getElementById("botonMusica").textContent = "▶ ESCUCHAR MARCHA";
+    } else {
+        reproductor.playVideo();
+        musicaActiva = true;
+        document.getElementById("botonMusica").textContent = "Ⅱ PAUSAR MARCHA";
+    }
+}
+
+function actualizarBoton(evento) {
+    if (evento.data === YT.PlayerState.ENDED ||
+        evento.data === YT.PlayerState.PAUSED) {
+        musicaActiva = false;
+        document.getElementById("botonMusica").textContent = "▶ ESCUCHAR MARCHA";
+    } else if (evento.data === YT.PlayerState.PLAYING) {
+        musicaActiva = true;
+        document.getElementById("botonMusica").textContent = "Ⅱ PAUSAR MARCHA";
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+</script>
+
+</body>
+</html>
