@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martes Santo | La Pasión de Sevilla</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #000;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 35px 15px 20px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(27px, 5vw, 43px);
+    letter-spacing: 3px;
+    font-weight: normal;
+}
+
+.subtitulo {
+    color: #c8b994;
+    font-size: 15px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1050px;
+    margin: 25px auto 15px;
+    padding: 0 15px;
+}
+
+.marco {
+    position: relative;
+    width: 100%;
+    height: min(68vh, 690px);
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+.foto {
+    position: absolute;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.foto.activa {
+    opacity: 1;
+}
+
+.nombre {
+    color: #d4b574;
+    font-size: clamp(17px, 3vw, 23px);
+    margin: 20px 10px;
+    min-height: 30px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 10px;
+}
+
+.controles button,
+.volver {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 11px 20px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controles button:hover,
+.volver:hover {
+    background: #d4b574;
+    color: #000;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    max-width: 650px;
+    margin: 20px auto 35px;
+    padding: 0 15px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #62563d;
+    border: none;
+    cursor: pointer;
+}
+
+.punto.activo {
+    background: #d4b574;
+    transform: scale(1.25);
+}
+
+.pie {
+    color: #a99a7c;
+    font-size: 13px;
+    padding: 25px 10px 100px;
+}
+
+.volver {
+    display: inline-block;
+    text-decoration: none;
+    margin: 10px 0 35px;
+}
+
+#reproductor {
+    position: fixed;
+    left: -500px;
+    bottom: 0;
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+}
+
+.boton-musica {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    background: #080808;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    border-radius: 30px;
+    padding: 12px 19px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .marco {
+        height: 58vh;
+        min-height: 300px;
+    }
+
+    .controles {
+        gap: 10px;
+    }
+
+    .controles button {
+        padding: 10px 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MARTES SANTO</h1>
+    <p class="subtitulo">LA PASIÓN DE SEVILLA</p>
+</header>
+
+<main class="galeria">
+
+    <div class="marco" id="marco">
+
+        <img class="foto activa" src="./image_298542ff.jpg"
+        alt="Santísimo Cristo del Desamparo y Abandono">
+
+        <img class="foto" src="./image_d81822b6.jpg"
+        alt="Nuestro Padre Jesús de la Humildad">
+
+        <img class="foto" src="./image_73864b42.jpg"
+        alt="Nuestra Señora de los Dolores Coronada">
+
+        <img class="foto" src="./image_d8a6cafb.jpg"
+        alt="Nuestro Padre Jesús de la Salud y Buen Viaje">
+
+        <img class="foto" src="./image_583e4e7c.jpg"
+        alt="María Santísima Madre de los Desamparados">
+
+        <img class="foto" src="./image_e824ed38.jpg"
+        alt="Nuestro Padre Jesús de la Salud">
+
+        <img class="foto" src="./image_e66195d4.jpg"
+        alt="María Santísima de la Candelaria">
+
+        <img class="foto" src="./image_5809ff9e.jpg"
+        alt="Nuestro Padre Jesús en la Sagrada Presentación al Pueblo">
+
+        <img class="foto" src="./image_6ba55d88.jpg"
+        alt="Nuestra Señora de la Encarnación Coronada">
+
+        <img class="foto" src="./image_af5a0449.jpg"
+        alt="Santísimo Cristo de las Almas">
+
+        <img class="foto" src="./image_aa0de981.jpg"
+        alt="María Santísima de Gracia y Amparo">
+
+        <img class="foto" src="./image_2ac84af.jpg"
+        alt="Nuestro Padre Jesús ante Anás">
+
+        <img class="foto" src="./image_7163bc0.jpg"
+        alt="María Santísima del Dulce Nombre">
+
+        <img class="foto" src="./image_73a11477.jpg"
+        alt="Santísimo Cristo de la Buena Muerte">
+
+        <img class="foto" src="./image_ba1172db.jpg"
+        alt="María Santísima de la Angustia">
+
+        <img class="foto" src="./image_fdf5862b.jpg"
+        alt="Santísimo Cristo de las Misericordias">
+
+        <img class="foto" src="./image_ed49be9c.jpg"
+        alt="Santa María de las Angustias">
+
+    </div>
+
+    <p class="nombre" id="nombre">
+        Santísimo Cristo del Desamparo y Abandono
+    </p>
+
+    <div class="controles">
+        <button onclick="anterior()">❮ ANTERIOR</button>
+        <button onclick="siguiente()">SIGUIENTE ❯</button>
+    </div>
+
+    <div class="indicadores" id="indicadores"></div>
+
+</main>
+
+<a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+
+<div class="pie">
+    MARTES SANTO · SEVILLA
+    <br><br>
+    La fe, la devoción y la memoria de nuestras hermandades.
+</div>
+
+<button class="boton-musica" id="botonMusica" onclick="alternarMusica()">
+    ♫ ESCUCHAR MÚSICA
+</button>
+
+<div id="reproductor"></div>
+
+<script>
+const fotos = Array.from(document.querySelectorAll(".foto"));
+const nombre = document.getElementById("nombre");
+const indicadores = document.getElementById("indicadores");
+
+const nombres = [
+    "Santísimo Cristo del Desamparo y Abandono",
+    "Nuestro Padre Jesús de la Humildad",
+    "Nuestra Señora de los Dolores Coronada",
+    "Nuestro Padre Jesús de la Salud y Buen Viaje",
+    "María Santísima Madre de los Desamparados",
+    "Nuestro Padre Jesús de la Salud",
+    "María Santísima de la Candelaria",
+    "Nuestro Padre Jesús en la Sagrada Presentación al Pueblo",
+    "Nuestra Señora de la Encarnación Coronada",
+    "Santísimo Cristo de las Almas",
+    "María Santísima de Gracia y Amparo",
+    "Nuestro Padre Jesús ante Anás",
+    "María Santísima del Dulce Nombre",
+    "Santísimo Cristo de la Buena Muerte",
+    "María Santísima de la Angustia",
+    "Santísimo Cristo de las Misericordias",
+    "Santa María de las Angustias"
+];
+
+let actual = 0;
+let temporizador;
+
+function mostrar(indice) {
+    actual = (indice + fotos.length) % fotos.length;
+
+    fotos.forEach((foto, i) => {
+        foto.classList.toggle("activa", i === actual);
+    });
+
+    nombre.textContent = nombres[actual];
+
+    document.querySelectorAll(".punto").forEach((punto, i) => {
+        punto.classList.toggle("activo", i === actual);
+    });
+}
+
+function siguiente() {
+    mostrar(actual + 1);
+    reiniciarTemporizador();
+}
+
+function anterior() {
+    mostrar(actual - 1);
+    reiniciarTemporizador();
+}
+
+function reiniciarTemporizador() {
+    clearInterval(temporizador);
+    temporizador = setInterval(() => {
+        mostrar(actual + 1);
+    }, 7000);
+}
+
+fotos.forEach((foto, i) => {
+    const punto = document.createElement("button");
+    punto.className = "punto" + (i === 0 ? " activo" : "");
+    punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+    punto.addEventListener("click", () => {
+        mostrar(i);
+        reiniciarTemporizador();
+    });
+    indicadores.appendChild(punto);
+});
+
+reiniciarTemporizador();
+
+/* MÚSICA */
+
+const VIDEO_ID = "MVulzLpP9n8";
+let reproductor = null;
+let musicaPreparada = false;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player("reproductor", {
+        width: "200",
+        height: "200",
+        videoId: VIDEO_ID,
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            loop: 1,
+            playlist: VIDEO_ID
+        },
+        events: {
+            onReady: function() {
+                musicaPreparada = true;
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaActiva = true;
+                    document.getElementById("botonMusica").textContent = "♫ PAUSAR MÚSICA";
+                }
+
+                if (event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED) {
+                    musicaActiva = false;
+                    document.getElementById("botonMusica").textContent = "♫ ESCUCHAR MÚSICA";
+                }
+            },
+            onError: function() {
+                document.getElementById("botonMusica").textContent = "ABRIR MÚSICA";
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+    if (!musicaPreparada || !reproductor) {
+        document.getElementById("botonMusica").textContent = "CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (musicaActiva) {
+        reproductor.pauseVideo();
+    } else {
+        reproductor.playVideo();
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+</script>
+
+</body>
+</html>
