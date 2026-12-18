@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>La Madrugá | La Pasión de Sevilla</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080808;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+header {
+    padding: 30px 15px 20px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(27px, 5vw, 42px);
+    letter-spacing: 4px;
+    font-weight: normal;
+    text-shadow: 0 0 15px rgba(212,181,116,.2);
+}
+
+.subtitulo {
+    color: #c9b994;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+.linea {
+    width: 110px;
+    height: 1px;
+    background: #d4b574;
+    margin: 22px auto;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 10px 15px 30px;
+}
+
+.marco {
+    position: relative;
+    width: 100%;
+    height: min(72vh, 760px);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto {
+    position: absolute;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.3s ease-in-out;
+}
+
+.foto.activa {
+    opacity: 1;
+}
+
+.nombre {
+    color: #d4b574;
+    font-size: clamp(17px, 2.8vw, 23px);
+    line-height: 1.5;
+    margin: 22px auto;
+    min-height: 55px;
+    padding: 0 12px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 15px auto 20px;
+}
+
+.flecha {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    width: 48px;
+    height: 43px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.flecha:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    max-width: 600px;
+    margin: 20px auto 30px;
+    padding: 0 15px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+.volver {
+    display: inline-block;
+    color: #d4b574;
+    text-decoration: none;
+    border: 1px solid #d4b574;
+    padding: 12px 22px;
+    margin: 15px auto 45px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.volver:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+#botonMusica {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    background: rgba(8,8,8,.92);
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    padding: 12px 17px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#botonMusica:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+#reproductor {
+    position: fixed;
+    left: -500px;
+    top: -500px;
+    width: 200px;
+    height: 200px;
+}
+
+@media (max-width: 600px) {
+    .marco {
+        height: 60vh;
+        min-height: 280px;
+    }
+
+    .galeria {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    #botonMusica {
+        right: 10px;
+        bottom: 10px;
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>LA MADRUGÁ</h1>
+    <div class="subtitulo">LA PASIÓN DE SEVILLA</div>
+    <div class="linea"></div>
+</header>
+
+<main class="galeria">
+
+    <div class="marco">
+
+        <img class="foto activa" src="./image_6fabeee3.jpg"
+             alt="Nuestro Padre Jesús Nazareno">
+
+        <img class="foto" src="./image_a6ec9714.jpg"
+             alt="María Santísima de la Concepción">
+
+        <img class="foto" src="./image_8c79a4eb.jpg"
+             alt="Nuestro Padre Jesús del Gran Poder">
+
+        <img class="foto" src="./image_3370e178.jpg"
+             alt="María Santísima del Mayor Dolor y Traspaso">
+
+        <img class="foto" src="./image_dff6147a.jpg"
+             alt="Nuestro Padre Jesús de la Sentencia">
+
+        <img class="foto" src="./image_addb6b47.jpg"
+             alt="María Santísima de la Esperanza Macarena">
+
+        <img class="foto" src="./image_526e05af.jpg"
+             alt="Santísimo Cristo del Calvario">
+
+        <img class="foto" src="./image_f9feb4b3.jpg"
+             alt="Nuestra Señora de la Presentación">
+
+        <img class="foto" src="./image_ddb63a57.jpg"
+             alt="Santísimo Cristo de las Tres Caídas y Nuestra Señora de la Esperanza">
+
+        <img class="foto" src="./image_d28a745b.jpg"
+             alt="Nuestro Padre Jesús de la Salud">
+
+        <img class="foto" src="./image_9f95437c.jpg"
+             alt="María Santísima de las Angustias Coronada">
+
+    </div>
+
+    <div class="nombre" id="nombre">
+        Nuestro Padre Jesús Nazareno
+    </div>
+
+    <div class="controles">
+        <button class="flecha" onclick="anterior()" aria-label="Fotografía anterior">‹</button>
+        <button class="flecha" onclick="siguiente()" aria-label="Fotografía siguiente">›</button>
+    </div>
+
+    <div class="indicadores" id="indicadores"></div>
+
+    <a class="volver" href="./index.html">← VOLVER A LA PORTADA</a>
+
+</main>
+
+<div id="reproductor"></div>
+
+<button id="botonMusica" onclick="alternarMusica()">
+    ♫ ESCUCHAR MÚSICA
+</button>
+
+<script>
+
+/* GALERÍA DE FOTOGRAFÍAS */
+
+const fotografias = [
+    { archivo: "image_6fabeee3.jpg", nombre: "Nuestro Padre Jesús Nazareno" },
+    { archivo: "image_a6ec9714.jpg", nombre: "María Santísima de la Concepción" },
+    { archivo: "image_8c79a4eb.jpg", nombre: "Nuestro Padre Jesús del Gran Poder" },
+    { archivo: "image_3370e178.jpg", nombre: "María Santísima del Mayor Dolor y Traspaso" },
+    { archivo: "image_dff6147a.jpg", nombre: "Nuestro Padre Jesús de la Sentencia" },
+    { archivo: "image_addb6b47.jpg", nombre: "María Santísima de la Esperanza Macarena" },
+    { archivo: "image_526e05af.jpg", nombre: "Santísimo Cristo del Calvario" },
+    { archivo: "image_f9feb4b3.jpg", nombre: "Nuestra Señora de la Presentación" },
+    { archivo: "image_ddb63a57.jpg", nombre: "Santísimo Cristo de las Tres Caídas y Nuestra Señora de la Esperanza" },
+    { archivo: "image_d28a745b.jpg", nombre: "Nuestro Padre Jesús de la Salud" },
+    { archivo: "image_9f95437c.jpg", nombre: "María Santísima de las Angustias Coronada" }
+];
+
+let indice = 0;
+let temporizador;
+
+const fotos = document.querySelectorAll(".foto");
+const nombre = document.getElementById("nombre");
+const indicadores = document.getElementById("indicadores");
+
+fotografias.forEach((foto, i) => {
+    const punto = document.createElement("button");
+    punto.className = "punto" + (i === 0 ? " activo" : "");
+    punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+    punto.addEventListener("click", () => mostrar(i));
+    indicadores.appendChild(punto);
+});
+
+const puntos = document.querySelectorAll(".punto");
+
+function mostrar(nuevoIndice) {
+    indice = (nuevoIndice + fotografias.length) % fotografias.length;
+
+    fotos.forEach((foto, i) => {
+        foto.classList.toggle("activa", i === indice);
+    });
+
+    puntos.forEach((punto, i) => {
+        punto.classList.toggle("activo", i === indice);
+    });
+
+    nombre.textContent = fotografias[indice].nombre;
+
+    reiniciarTemporizador();
+}
+
+function siguiente() {
+    mostrar(indice + 1);
+}
+
+function anterior() {
+    mostrar(indice - 1);
+}
+
+function reiniciarTemporizador() {
+    clearInterval(temporizador);
+
+    temporizador = setInterval(() => {
+        indice = (indice + 1) % fotografias.length;
+
+        fotos.forEach((foto, i) => {
+            foto.classList.toggle("activa", i === indice);
+        });
+
+        puntos.forEach((punto, i) => {
+            punto.classList.toggle("activo", i === indice);
+        });
+
+        nombre.textContent = fotografias[indice].nombre;
+    }, 7000);
+}
+
+reiniciarTemporizador();
+
+
+/* MÚSICA DE LA MADRUGÁ */
+
+const VIDEO_ID = "Uq0QTbotmag";
+
+let reproductor = null;
+let musicaPreparada = false;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+    reproductor = new YT.Player("reproductor", {
+        width: "200",
+        height: "200",
+        videoId: VIDEO_ID,
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            loop: 1,
+            playlist: VIDEO_ID
+        },
+        events: {
+            onReady: function() {
+                musicaPreparada = true;
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaActiva = true;
+                    document.getElementById("botonMusica").textContent =
+                        "Ⅱ PAUSAR MÚSICA";
+                }
+
+                if (event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED) {
+                    musicaActiva = false;
+                    document.getElementById("botonMusica").textContent =
+                        "♫ ESCUCHAR MÚSICA";
+                }
+            },
+            onError: function() {
+                document.getElementById("botonMusica").textContent =
+                    "ABRIR MÚSICA";
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+    const boton = document.getElementById("botonMusica");
+
+    if (!musicaPreparada || !reproductor) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (musicaActiva) {
+        reproductor.pauseVideo();
+    } else {
+        reproductor.playVideo();
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
+
+</body>
+</html>
