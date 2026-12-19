@@ -213,49 +213,7 @@ h1 {
 
 <main class="galeria">
 
-    <div class="marco">
-
-        <img class="foto activa" src="./image_6fabeee3.jpg"
-             alt="Nuestro Padre Jesús Nazareno">
-
-        <img class="foto" src="./image_a6ec9714.jpg"
-             alt="María Santísima de la Concepción">
-
-        <img class="foto" src="./image_8c79a4eb.jpg"
-             alt="Nuestro Padre Jesús del Gran Poder">
-
-        <img class="foto" src="./image_3370e178.jpg"
-             alt="María Santísima del Mayor Dolor y Traspaso">
-
-        <img class="foto" src="./image_dff6147a.jpg"
-             alt="Nuestro Padre Jesús de la Sentencia">
-
-        <img class="foto" src="./image_addb6b47.jpg"
-             alt="María Santísima de la Esperanza Macarena">
-
-        <img class="foto" src="./image_526e05af.jpg"
-             alt="Santísimo Cristo del Calvario">
-
-        <img class="foto" src="./image_f9feb4b3.jpg"
-             alt="Nuestra Señora de la Presentación">
-
-       
-        {
-<img class="foto"    src: "./image_ddb63a57.jpg",
-    titulo: "Santísimo Cristo de las Tres Caídas"
-},
-{
-<img class="foto"    src: "./image_7b61b375.jpg",
-    titulo: "Nuestra Señora de la Esperanza"
-},
-
-        <img class="foto" src="./image_d28a745b.jpg"
-             alt="Nuestro Padre Jesús de la Salud">
-
-        <img class="foto" src="./image_9f95437c.jpg"
-             alt="María Santísima de las Angustias Coronada">
-
-    </div>
+    <div class="marco" id="marco"></div>
 
     <div class="nombre" id="nombre">
         Nuestro Padre Jesús Nazareno
@@ -291,17 +249,27 @@ const fotografias = [
     { archivo: "image_addb6b47.jpg", nombre: "María Santísima de la Esperanza Macarena" },
     { archivo: "image_526e05af.jpg", nombre: "Santísimo Cristo del Calvario" },
     { archivo: "image_f9feb4b3.jpg", nombre: "Nuestra Señora de la Presentación" },
-    { archivo: "image_ddb63a57.jpg", nombre: "Santísimo Cristo de las Tres Caídas y Nuestra Señora de la Esperanza" },
+    { archivo: "image_ddb63a57.jpg", nombre: "Santísimo Cristo de las Tres Caídas" },
+    { archivo: "image_7b61b375.jpg", nombre: "Nuestra Señora de la Esperanza" },
     { archivo: "image_d28a745b.jpg", nombre: "Nuestro Padre Jesús de la Salud" },
     { archivo: "image_9f95437c.jpg", nombre: "María Santísima de las Angustias Coronada" }
 ];
 
+const marco = document.getElementById("marco");
+const nombre = document.getElementById("nombre");
+const indicadores = document.getElementById("indicadores");
+
 let indice = 0;
 let temporizador;
 
-const fotos = document.querySelectorAll(".foto");
-const nombre = document.getElementById("nombre");
-const indicadores = document.getElementById("indicadores");
+const fotos = fotografias.map((foto, i) => {
+    const imagen = document.createElement("img");
+    imagen.className = "foto" + (i === 0 ? " activa" : "");
+    imagen.src = "./" + foto.archivo;
+    imagen.alt = foto.nombre;
+    marco.appendChild(imagen);
+    return imagen;
+});
 
 fotografias.forEach((foto, i) => {
     const punto = document.createElement("button");
@@ -325,7 +293,6 @@ function mostrar(nuevoIndice) {
     });
 
     nombre.textContent = fotografias[indice].nombre;
-
     reiniciarTemporizador();
 }
 
@@ -339,19 +306,8 @@ function anterior() {
 
 function reiniciarTemporizador() {
     clearInterval(temporizador);
-
     temporizador = setInterval(() => {
-        indice = (indice + 1) % fotografias.length;
-
-        fotos.forEach((foto, i) => {
-            foto.classList.toggle("activa", i === indice);
-        });
-
-        puntos.forEach((punto, i) => {
-            punto.classList.toggle("activo", i === indice);
-        });
-
-        nombre.textContent = fotografias[indice].nombre;
+        mostrar(indice + 1);
     }, 7000);
 }
 
@@ -427,3 +383,4 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
