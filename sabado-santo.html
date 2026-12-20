@@ -1,1 +1,420 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sábado Santo | La Pasión de Sevilla</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080808;
+    color: #e8e0d1;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    padding: 35px 15px 90px;
+}
+
+h1 {
+    color: #d4b574;
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 5px;
+    font-weight: normal;
+    margin: 10px 0 12px;
+}
+
+.subtitulo {
+    color: #c9b994;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.galeria {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.marco {
+    position: relative;
+    width: 100%;
+    height: min(72vh, 760px);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto {
+    position: absolute;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.3s ease-in-out;
+}
+
+.foto.activa {
+    opacity: 1;
+}
+
+.nombre {
+    color: #d4b574;
+    font-size: clamp(17px, 2.5vw, 23px);
+    margin: 25px 0 20px;
+    min-height: 30px;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 20px 0;
+}
+
+.flecha {
+    background: transparent;
+    border: 1px solid #d4b574;
+    color: #d4b574;
+    font-size: 25px;
+    width: 48px;
+    height: 45px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.flecha:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid #d4b574;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.punto.activo {
+    background: #d4b574;
+}
+
+.volver {
+    display: inline-block;
+    margin-top: 35px;
+    color: #d4b574;
+    text-decoration: none;
+    border: 1px solid #d4b574;
+    padding: 12px 25px;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.volver:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+#botonMusica {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    background: #080808;
+    color: #d4b574;
+    border: 1px solid #d4b574;
+    padding: 12px 17px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#botonMusica:hover {
+    background: #d4b574;
+    color: #080808;
+}
+
+#reproductor {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    left: -1000px;
+    top: -1000px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 25px;
+    }
+
+    .marco {
+        height: 62vh;
+        min-height: 280px;
+    }
+
+    .controles {
+        gap: 25px;
+    }
+
+    #botonMusica {
+        right: 10px;
+        bottom: 10px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>SÁBADO SANTO</h1>
+<p class="subtitulo">LA PASIÓN DE SEVILLA</p>
+
+<div class="galeria">
+
+    <div class="marco" id="marco"></div>
+
+    <div class="nombre" id="nombre"></div>
+
+    <div class="controles">
+        <button class="flecha" onclick="anterior()" aria-label="Fotografía anterior">‹</button>
+        <button class="flecha" onclick="siguiente()" aria-label="Fotografía siguiente">›</button>
+    </div>
+
+    <div class="indicadores" id="indicadores"></div>
+
+</div>
+
+<a class="volver" href="index.html">← VOLVER A LA PORTADA</a>
+
+<button id="botonMusica" onclick="alternarMusica()">
+    ♫ ESCUCHAR MÚSICA
+</button>
+
+<div id="reproductor"></div>
+
+<script>
+const fotografias = [
+    {
+        archivo: "image_28aada35.jpg",
+        nombre: "Santo Cristo Varón de Dolores de la Divina Misericordia"
+    },
+    {
+        archivo: "image_aa766cf5.jpg",
+        nombre: "Nuestra Señora del Sol"
+    },
+    {
+        archivo: "image_4176a4dc.jpg",
+        nombre: "Santísimo Cristo de la Providencia"
+    },
+    {
+        archivo: "image_5712aed4.jpg",
+        nombre: "Nuestra Señora de los Dolores"
+    },
+    {
+        archivo: "image_2eb583c4.jpg",
+        nombre: "María Santísima de la Soledad"
+    },
+    {
+        archivo: "image_2c415d00.jpg",
+        nombre: "Sagrado Decreto de la Santísima Trinidad"
+    },
+    {
+        archivo: "image_6537ee85.jpg",
+        nombre: "Santísimo Cristo de las Cinco Llagas"
+    },
+    {
+        archivo: "image_b9b0c45.jpg",
+        nombre: "María Santísima de la Concepción"
+    },
+    {
+        archivo: "image_b362841f.jpg",
+        nombre: "Nuestra Señora de la Esperanza"
+    },
+    {
+        archivo: "image_38faa37f.jpg",
+        nombre: "Triunfo de la Santa Cruz"
+    },
+    {
+        archivo: "image_590ce33d.jpg",
+        nombre: "Santísimo Cristo Yacente"
+    },
+    {
+        archivo: "image_3161ab77.jpg",
+        nombre: "María Santísima de Villaviciosa"
+    },
+    {
+        archivo: "image_e8865cbc.jpg",
+        nombre: "María Santísima en su Soledad"
+    }
+];
+
+const marco = document.getElementById("marco");
+const nombre = document.getElementById("nombre");
+const indicadores = document.getElementById("indicadores");
+
+let indice = 0;
+let temporizador;
+
+const fotos = fotografias.map((foto, i) => {
+    const imagen = document.createElement("img");
+
+    imagen.className = "foto" + (i === 0 ? " activa" : "");
+    imagen.src = "./" + foto.archivo;
+    imagen.alt = foto.nombre;
+
+    marco.appendChild(imagen);
+    return imagen;
+});
+
+fotografias.forEach((foto, i) => {
+    const punto = document.createElement("button");
+
+    punto.className = "punto" + (i === 0 ? " activo" : "");
+    punto.setAttribute("aria-label", "Ver fotografía " + (i + 1));
+
+    punto.addEventListener("click", () => mostrar(i));
+
+    indicadores.appendChild(punto);
+});
+
+const puntos = document.querySelectorAll(".punto");
+
+function mostrar(nuevoIndice) {
+    indice = (nuevoIndice + fotografias.length) % fotografias.length;
+
+    fotos.forEach((foto, i) => {
+        foto.classList.toggle("activa", i === indice);
+    });
+
+    puntos.forEach((punto, i) => {
+        punto.classList.toggle("activo", i === indice);
+    });
+
+    nombre.textContent = fotografias[indice].nombre;
+
+    reiniciarTemporizador();
+}
+
+function siguiente() {
+    mostrar(indice + 1);
+}
+
+function anterior() {
+    mostrar(indice - 1);
+}
+
+function reiniciarTemporizador() {
+    clearInterval(temporizador);
+    temporizador = setInterval(() => {
+        mostrar(indice + 1);
+    }, 7000);
+}
+
+nombre.textContent = fotografias[0].nombre;
+reiniciarTemporizador();
+
+
+// MÚSICA
+
+const VIDEO_ID = "GCuDBo4F-Ac";
+
+let reproductor = null;
+let musicaPreparada = false;
+let musicaActiva = false;
+
+function onYouTubeIframeAPIReady() {
+
+    reproductor = new YT.Player("reproductor", {
+        width: "200",
+        height: "200",
+        videoId: VIDEO_ID,
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            playsinline: 1,
+            loop: 1,
+            playlist: VIDEO_ID
+        },
+
+        events: {
+            onReady: function() {
+                musicaPreparada = true;
+            },
+
+            onStateChange: function(event) {
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    musicaActiva = true;
+                    document.getElementById("botonMusica").textContent =
+                        "Ⅱ PAUSAR MÚSICA";
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.ENDED
+                ) {
+                    musicaActiva = false;
+                    document.getElementById("botonMusica").textContent =
+                        "♫ ESCUCHAR MÚSICA";
+                }
+            },
+
+            onError: function() {
+                document.getElementById("botonMusica").textContent =
+                    "ABRIR MÚSICA";
+            }
+        }
+    });
+}
+
+function alternarMusica() {
+
+    const boton = document.getElementById("botonMusica");
+
+    if (!musicaPreparada || !reproductor) {
+        boton.textContent = "♫ CARGANDO MÚSICA...";
+        return;
+    }
+
+    if (musicaActiva) {
+        reproductor.pauseVideo();
+    } else {
+        reproductor.playVideo();
+    }
+}
+
+const etiqueta = document.createElement("script");
+etiqueta.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(etiqueta);
+
+</script>
+
+</body>
+</html>
+
