@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sábado Santo | La Pasión de Sevilla</title>
+<title>Sábado de Pasión | La Pasión de Sevilla</title>
 
 <style>
 * {
@@ -192,7 +192,7 @@ h1 {
 
 <body>
 
-<h1>SÁBADO SANTO</h1>
+<h1>SÁBADO DE PASIÓN</h1>
 <p class="subtitulo">LA PASIÓN DE SEVILLA</p>
 
 <div class="galeria">
@@ -219,42 +219,42 @@ h1 {
 <div id="reproductor"></div>
 
 <script>
+
+// FOTOGRAFÍAS DEL SÁBADO DE PASIÓN
+
 const fotografias = [
     {
         archivo: "image_67f76b27.jpg",
-        nombre: "NUESTRO PADRE JESUS DE LA SALUD Y CLEMENCIA "
+        nombre: "NUESTRO PADRE JESÚS DE LA SALUD Y CLEMENCIA"
     },
     {
         archivo: "image_d5fe7544.jpg",
-        nombre: "SANTISIMA VIRGEN MADRE DE LA DIVINA GRACIA"
+        nombre: "SANTÍSIMA VIRGEN MADRE DE LA DIVINA GRACIA"
     },
     {
         archivo: "image_20c93493.jpg",
-        nombre: "NUESTRO PADRE JESUS CAUTIVO ANTE PILATO"
+        nombre: "NUESTRO PADRE JESÚS CAUTIVO ANTE PILATO"
     },
     {
         archivo: "image_63e45ac2.jpg",
-        nombre: "Nuestra Señora de los Dolores"
+        nombre: "NUESTRA SEÑORA DE LOS DOLORES"
     },
     {
         archivo: "image_8e64051.jpg",
-        nombre: "NUESTRO PADRE JESUS DEL DIVINO PERDON"
+        nombre: "NUESTRO PADRE JESÚS DEL DIVINO PERDÓN"
     },
     {
         archivo: "image_cd246a33.jpg",
-        nombre: "MARIA SANTISIMA DEL ROSARIO"
+        nombre: "MARÍA SANTÍSIMA DEL ROSARIO"
     },
     {
-        archivo: "image_c206f8e1.jpg
-" ,
-",
-        nombre: "NUESTRO PADRE JESUS DE LA ESPERANZA"
+        archivo: "image_c206f8e1.jpg",
+        nombre: "NUESTRO PADRE JESÚS DE LA ESPERANZA"
     },
     {
         archivo: "image_dfac8146.jpg",
-        nombre: "María Santísima de la Concepción"
- 
-    
+        nombre: "MARÍA SANTÍSIMA DE LA CONCEPCIÓN"
+    }
 ];
 
 const marco = document.getElementById("marco");
@@ -270,6 +270,10 @@ const fotos = fotografias.map((foto, i) => {
     imagen.className = "foto" + (i === 0 ? " activa" : "");
     imagen.src = "./" + foto.archivo;
     imagen.alt = foto.nombre;
+
+    imagen.onerror = function() {
+        console.error("No se ha podido cargar la fotografía: " + foto.archivo);
+    };
 
     marco.appendChild(imagen);
     return imagen;
@@ -325,7 +329,7 @@ reiniciarTemporizador();
 
 // MÚSICA
 
-const VIDEO_ID = "GCuDBo4F-Ac";
+const VIDEO_ID = "eiQIGZ7JJR8";
 
 let reproductor = null;
 let musicaPreparada = false;
@@ -401,6 +405,7 @@ document.head.appendChild(etiqueta);
 
 </body>
 </html>
+
 
 
 
